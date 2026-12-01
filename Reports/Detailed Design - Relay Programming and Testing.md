@@ -383,3 +383,254 @@ Integrated tests will verify applied current magnitude, 60 Hz waveform behavior,
 <!-- ================================================ -->
 
 **[INSERT FIGURE 2 HERE — Flowchart]**
+
+# BOM
+
+The Relay Programming and Testing subsystem primarily uses existing laboratory equipment and software to configure the SEL-351S protective relay, develop test procedures, and verify relay performance. Unlike the hardware-focused project subsystems, this subsystem does not require a dedicated circuit board or major electrical assembly. [9]
+
+The SEL-351S relay, OMICRON CMC 256-3, computer, and necessary software are resources already available to the team. Accordingly, these items have no anticipated new-purchase cost. Additional test leads or adapters may be required if suitable laboratory accessories are not available. [9]
+
+**Table 9. Relay Programming and Testing Subsystem Bill of Materials**
+
+| Item | Manufacturer / provider | Model / description | Quantity | New-purchase cost |
+|---|---|---|---|---|
+| Protective relay | Schweitzer Engineering Laboratories | SEL-351S | 1 | $0.00 (existing) |
+| Reference relay test set | OMICRON | CMC 256-3 | 1 | $0.00 (existing) |
+| Computer | Existing laboratory equipment | Relay configuration and documentation workstation | 1 | $0.00 (existing) |
+| Relay configuration software | Schweitzer Engineering Laboratories | SEL acSELerator QuickSet | 1 installation | $0.00 (existing) |
+| Spreadsheet software | Existing software | Calculations and results documentation | 1 installation | $0.00 (existing) |
+
+**Estimated new-purchase subtotal: $0.00**, excluding any accessories later determined to be necessary.
+
+The SEL-351S is the device under test. It will be configured for selected phase and residual-ground overcurrent, automatic reclosing, and Hot Line Tag functions. The OMICRON CMC 256-3 provides an established reference test platform for comparing operating times and control sequences with results from the custom current-injection test set. [1], [9]
+
+SEL acSELerator QuickSet is used to review and modify pickup values, inverse-time characteristics, time-dial settings, reclosing parameters, and SELogic equations. Spreadsheet software supports theoretical operating-time calculations, measurement records, and comparison of the custom test set with reference results. [7]
+
+The preliminary $0.00 estimate assumes continued access to the listed laboratory resources. Before finalizing the bill of materials, the team must confirm the availability of compatible test leads, connection accessories, and software installations.
+
+# Analysis
+
+This analysis establishes the predicted electrical and timing behavior of the SEL-351S Relay Programming and Testing subsystem and defines how those predictions will be verified with the OMICRON CMC 256-3 and the custom three-phase current-injection test set. The values below are calculated expectations, not measured test results. Actual acceptance requires verification of the installed relay configuration, current-source output, event timestamps, and applicable relay tolerances. [9]
+
+## Relay Configuration and Analytical Basis
+
+The test system applies 60 Hz secondary current directly to the SEL-351S. The configured current-transformer ratio is 1200:5, or 240:1. Group 1 and Group 2 use different phase and residual-ground pickup settings; both use U3 for phase time overcurrent and U2 for residual-ground time overcurrent. The settings summarized in Table 10 form the basis for the calculations. [1], [9]
+
+**Table 10. Relay settings used in the analysis**
+
+| Parameter | Group 1 | Group 2 |
+|---|---|---|
+| Phase instantaneous pickup (50P1P) | 12.6 A RMS | 12.6 A RMS |
+| Phase time-overcurrent pickup (51P1P) | 3.33 A RMS | 3.50 A RMS |
+| Phase curve / time dial (51P1C / 51P1TD) | U3 / 1.50 | U3 / 1.00 |
+| Residual-ground pickup (51G1P) | 0.75 A RMS | 1.00 A RMS |
+| Ground curve / time dial (51G1C / 51G1TD) | U2 / 1.40 | U2 / 1.40 |
+| Automatic reclosing (E79) | 3 attempts | 3 attempts |
+| Reclose open intervals (79OI1/2/3) | 120 / 300 / 600 cycles | 120 / 300 / 600 cycles |
+| Breaker-status assignment | 52A = IN101 | 52A = IN101 |
+
+## Current, Peak, and Primary-Equivalent Calculations
+
+$$
+M = \frac{I_{\text{test,RMS}}}{I_{\text{pickup,RMS}}}
+$$
+
+$$
+I_{\text{peak}} = \sqrt{2} \times I_{\text{RMS}}
+$$
+
+$$
+I_{\text{primary,RMS}} = 240 \times I_{\text{secondary,RMS}}
+$$
+
+For example, Group 2 phase testing at three times pickup requires I_test = 3 × 3.50 = 10.50 A RMS, or 14.85 A peak. The simulated primary equivalent is 240 × 10.50 = 2,520 A RMS. These quantities must not be confused: the relay is physically supplied with 10.50 A RMS secondary current, not 2,520 A. [9]
+
+The documented hardware targets are 3.33 A RMS sustained per phase and 18 A peak per phase for short-duration operation. For a sinusoidal waveform, 18 A peak corresponds to 12.73 A RMS. A test point below this peak ceiling is not automatically feasible: its actual allowable duration and repetition rate must also be verified electrically and thermally. The 3.33 A RMS sustained rating does not establish that higher current can be maintained for the time required for the relay to trip. [9]
+
+## Inverse-Time Overcurrent Characteristic Equations
+
+The selected U3 very-inverse and U2 inverse characteristics are evaluated using the equations below. Here t is the theoretical curve operating time, TD is the programmed time dial, and M is the applied current multiple above pickup (M > 1). These values represent the curve contribution; any configured minimum response, constant-time addition, relay processing delay, output-contact delay, or competing trip path must be considered before using them as final contact-operation acceptance limits. [1], [4]
+
+**U3 Very-Inverse Characteristic:**
+
+$$
+t = TD \times \left[0.0963 + \frac{3.88}{M^2 - 1}\right]
+$$
+
+**U2 Inverse Characteristic:**
+
+$$
+t = TD \times \left[0.1800 + \frac{5.95}{M^2 - 1}\right]
+$$
+
+<!-- ============================================================ -->
+<!-- FIGURE 3 — INSERT IMAGE HERE                                 -->
+<!-- Calculated Residual-Ground Time-Overcurrent Curves           -->
+<!-- for Groups 1 and 2                                           -->
+<!-- ============================================================ -->
+
+**[INSERT FIGURE 3 HERE — Calculated Residual-Ground Time-Overcurrent Curves for Groups 1 and 2]**
+
+<!-- ============================================================ -->
+<!-- FIGURE 4 — INSERT IMAGE HERE                                 -->
+<!-- Calculated Phase Time-Overcurrent Curves                     -->
+<!-- for Groups 1 and 2                                           -->
+<!-- ============================================================ -->
+
+**[INSERT FIGURE 4 HERE — Calculated Phase Time-Overcurrent Curves for Groups 1 and 2]**
+
+For a Group 1 phase-overcurrent test at twice pickup, M = 2, TD = 1.50, and the U3 calculation is: [1], [4]
+
+$$
+t = 1.50 \times \left[0.0963 + \frac{3.88}{2^2 - 1}\right] = 2.084 \text{ s}
+$$
+
+For a Group 1 residual-ground test at twice pickup, M = 2, TD = 1.40, and the U2 calculation is: [1], [4]
+
+$$
+t = 1.40 \times \left[0.1800 + \frac{5.95}{2^2 - 1}\right] = 3.029 \text{ s}
+$$
+
+## Proposed Four-Point Time-Overcurrent Test Matrix
+
+The test cases require at least four distinct current levels above pickup for each applicable inverse-time curve. Although a three-point approach was discussed, it would require approval and a change to that requirement. To avoid the previously proposed four-times-pickup points that exceed the 18 A peak ceiling, the following revised four-point matrix uses 1.5×, 2.0×, 2.5×, and 3.0× pickup. All phase-current points remain below 18 A peak; each still requires a verified short-duration operating envelope. [9]
+
+**Table 11. Group 1 phase time-overcurrent (U3; pickup 3.33 A; TD 1.50)**
+
+| Multiple | Test current (A RMS) | Peak (A) | Curve time (s) |
+|---|---|---|---|
+| 1.5× | 4.995 | 7.06 | 4.800 |
+| 2.0× | 6.660 | 9.42 | 2.084 |
+| 2.5× | 8.325 | 11.77 | 1.253 |
+| 3.0× | 9.990 | 14.13 | 0.872 |
+
+**Table 12. Group 2 phase time-overcurrent (U3; pickup 3.50 A; TD 1.00)**
+
+| Multiple | Test current (A RMS) | Peak (A) | Curve time (s) |
+|---|---|---|---|
+| 1.5× | 5.250 | 7.42 | 3.200 |
+| 2.0× | 7.000 | 9.90 | 1.390 |
+| 2.5× | 8.750 | 12.37 | 0.835 |
+| 3.0× | 10.500 | 14.85 | 0.581 |
+
+**Table 13. Group 1 residual-ground time-overcurrent (U2; pickup 0.75 A; TD 1.40)**
+
+| Multiple | Residual current (A RMS) | Peak (A) | Curve time (s) |
+|---|---|---|---|
+| 1.5× | 1.125 | 1.59 | 6.916 |
+| 2.0× | 1.500 | 2.12 | 3.029 |
+| 2.5× | 1.875 | 2.65 | 1.839 |
+| 3.0× | 2.250 | 3.18 | 1.293 |
+
+**Table 14. Group 2 residual-ground time-overcurrent (U2; pickup 1.00 A; TD 1.40)**
+
+| Multiple | Residual current (A RMS) | Peak (A) | Curve time (s) |
+|---|---|---|---|
+| 1.5× | 1.500 | 2.12 | 6.916 |
+| 2.0× | 2.000 | 2.83 | 3.029 |
+| 2.5× | 2.500 | 3.54 | 1.839 |
+| 3.0× | 3.000 | 4.24 | 1.293 |
+
+The highest phase-current test in this revised matrix is 10.50 A RMS (14.85 A peak) in Group 2, with a predicted U3 curve time of 0.581 s. The longest predicted phase-current injection is 4.800 s at Group 1, 1.5× pickup (4.995 A RMS). The longest predicted residual-ground curve time is 6.916 s at 1.5× pickup in either group. Test injection must allow for the applicable relay and measurement delays, and these durations must be checked against the amplifier’s verified thermal limits. [9]
+
+The ground-current tables specify residual current, not necessarily the current in each of three channels. With no separately driven neutral output in the initial design, an unbalanced phase-current pattern must produce the required phasor residual: I_G = I_A + I_B + I_C. For a simple single-phase injection with the other two phase currents zero, the injected phase current equals the residual magnitude; other patterns must be calculated using phasor addition. Phase-overcurrent elements and other trip paths must be controlled or documented so they do not invalidate the ground-element timing result. [1], [9]
+
+## Pickup and Nonoperating Tests
+
+For each enabled phase and ground overcurrent element, testing must include a point below pickup that should not assert the selected element and a point above pickup that should assert it. Near-threshold tests should use a margin consistent with the SEL-351S element tolerance and verified source accuracy rather than assume that an arbitrarily small change across the nominal setting guarantees a particular result. The active settings group, actual injected current, element assertion, TRIP output, and observation period will be recorded. [1], [5]
+
+The instantaneous phase-overcurrent pickup is intended to be 12.6 A RMS, corresponding to 17.82 A peak. That threshold is very close to the 18 A peak output target. The configured SELogic TR equation includes 51P1T and 51G1T but does not explicitly include 50P1; therefore, an assertion of 50P1 must not be described as a guaranteed trip without verifying the complete relay logic and actual settings. The source’s available current margin above 12.6 A RMS is also narrow, so successful above-pickup verification cannot be assumed before output calibration. [1], [9]
+
+## Automatic Reclosing and Breaker-State Timing
+
+Both settings groups are configured for three automatic reclose attempts. At 60 Hz, the open intervals convert to 120/60 = 2.0 s, 300/60 = 5.0 s, and 600/60 = 10.0 s. The nominal sum of these intervals is 17.0 s; this is not the complete fault-to-lockout duration because it excludes relay trip times, simulated breaker movement, any programmed processing delays, and measurement offsets. [1], [9]
+
+**Table 15. Reclosing timing and expected test observations**
+
+| Stage | Configured interval | Expected observation |
+|---|---|---|
+| Initial fault / trip | Dependent on enabled protection | TRIP asserts; injected current removed; simulated 52A opens |
+| First reclose | 120 cycles = 2.0 s | Authorized CLOSE; 52A closes; persistent fault reapplied |
+| Second reclose | 300 cycles = 5.0 s | Next authorized CLOSE and subsequent trip if fault persists |
+| Third reclose | 600 cycles = 10.0 s | Final authorized CLOSE and subsequent trip if fault persists |
+| Lockout | After configured sequence | No further automatic close while lockout persists |
+| Reclosing disabled | Observation window to be defined | No automatic CLOSE during the defined window |
+
+The relay breaker-status equation is 52A = IN101. The microcontroller-based breaker-status interface must coordinate TRIP/CLOSE monitoring, current removal/reapplication, and the IN101 state. For each operation, record the commanded waveform event, relay TRIP/CLOSE event, simulated breaker status transition, and any injected-current transition. The 79RSD setting of 900 cycles (15 s), 79RSLD of 300 cycles (5 s), TDURD of 9 cycles (0.15 s), CFD of 60 cycles (1 s), and 3POD of 1.5 cycles (0.025 s) must be considered according to their actual functions and applicability; these values should not be added indiscriminately to the three reclose intervals. [1], [9]
+
+## Hot Line Tag and SELogic Verification
+
+Hot Line Tag (HLT) is associated with the LT5 state in the supplied logic, with HLT active when LT5 = 0. The common closing and drive-to-lockout expressions are: [3], [9]
+
+```text
+CL = CC*LT5*LT3 + LT4*PB9*LT5
+
+79DTL = (!LT2 + !LT5)*(TRIP + !52A) + OC
+```
+
+Both terms that can issue a close command through CL require LT5 = 1. Thus, when HLT is active (LT5 = 0), these programmed close paths are inhibited. The 79DTL equation also permits the HLT state to contribute to drive-to-lockout under the indicated trip or breaker-open conditions. Testing must compare HLT disabled and enabled in both settings groups, verify the intended trip response, confirm that prohibited closing and reclosing do not occur, and verify restoration of normal behavior after HLT is cleared. [3], [9]
+
+The common trip expression is TR = 51P1T + 51G1T + 67P1 + OC*LT3 + (51P1 + 51P2)*!LT5 + PB10. Its HLT-dependent branch should be tested using the actual element states and verified relay settings. The logic does not justify claiming that HLT causes a high-speed trip under every possible fault condition. The observed trip path and element assertion must be documented. [3], [9]
+
+## Measurement Method and Uncertainty
+
+The operating-time reference event is the actual onset of the applied fault current, and the endpoint is the assertion of the assigned relay TRIP output. The time between a software command and the physical current transition must be measured or characterized, not silently included as relay operating time. Likewise, breaker-simulation delays and binary-input detection delays must be recorded separately where practicable. [5]
+
+**Measured Operating Time:**
+
+$$
+t_{\text{measured}} = t_{\text{TRIP assertion}} - t_{\text{actual fault-current onset}}
+$$
+
+**Curve Timing Deviation:**
+
+$$
+\Delta t_{\text{curve}} = t_{\text{measured}} - t_{\text{expected}}
+$$
+
+**Reference Timing Deviation:**
+
+$$
+\Delta t_{\text{reference}} = t_{\text{custom}} - t_{\text{OMICRON}}
+$$
+
+**Percent Deviation:**
+
+$$
+\text{Percent deviation} = 100 \times \frac{\Delta t_{\text{reference}}}{t_{\text{OMICRON}}}
+$$
+
+The comparison should use matched settings group, current RMS magnitude, frequency, phase configuration, breaker state, and timing definitions. If current amplitude differs between the OMICRON and custom test, the expected inverse-time curve should be recalculated using the actual measured current rather than attributing all timing differences to the relay or controller. Repeated measurements are needed to estimate variation and identify unstable or inconsistent results. [5]
+
+A preliminary engineering target of a 16.67 ms current-step duration, no more than 16.67 ms to settle, and ±2% settled RMS amplitude error was discussed during design coordination. These figures are proposed, not approved team requirements and not demonstrated performance. The actual required step duration and acceptable settling/amplitude error must be established from the shortest intended test, relay tolerance, available sensing resolution, and amplifier verification. The separate project requirement to disable injection within 100 ms of a stop command is a safety-related stop-response limit and should not be confused with normal waveform settling time. [9]
+
+## Acceptance Criteria and Reporting
+
+A test passes only when the selected protection function and control sequence behave as expected within approved limits supported by the installed SEL-351S documentation and measured test-system uncertainty. No unverified timing or amplitude tolerance is presented here as a final acceptance threshold. [1], [5]
+
+**Table 16. Required verification and reporting fields**
+
+
+| Category | Required recorded information |
+|---|---|
+| Identification | Test ID, date, operator, active settings group, relay configuration revision |
+| Injection | Commanded and measured RMS current, peak current if relevant, frequency, phase angles, duration |
+| Protection | Element under test, pickup, curve, time dial, expected response, asserted elements |
+| Timing | Actual fault-current onset, TRIP/CLOSE timestamps, theoretical time, OMICRON time, custom time |
+| Breaker/reclose | 52A transitions, open/close delays, reclose attempt count, final lockout state |
+| HLT | LT5 state, close inhibition, trip response, restoration after HLT is removed |
+| Assessment | Deviation, applicable tolerance/uncertainty, pass/fail/incomplete/not evaluated, comments |
+
+The recommended verification order is to confirm relay settings and wiring; calibrate and measure each current channel; establish OMICRON reference results; repeat supported test points using the custom test set; validate breaker and HLT sequences; and then review all calculated deviations and final outcomes. Tests that exceed the verified current/thermal envelope, require unavailable relay logic, or lack valid measurement data must be marked incomplete or not evaluated rather than passed. [9]
+
+## Design Limitations and Required Follow-Up
+
+The principal unresolved issue is the mismatch between the 3.33 A RMS continuous-current design target and the higher currents needed for the proposed phase inverse-time tests. Even the smallest proposed phase test point, 4.995 A RMS in Group 1, exceeds the continuous rating and must be treated as a qualified time-limited operating condition. The four-point test matrix is therefore conditional on thermal and electrical verification. If any point cannot be supported for its required duration, the team must revise the test points, improve the hardware capability, or document the use of the OMICRON reference unit for that point. [9]
+
+Other open verification items include the actual loaded 50P1 setting, whether the instantaneous element is mapped into a trip path, final controller/breaker interface timing, the measured amplifier current-regulation accuracy, the relay manufacturer’s applicable operating-time tolerance, and the approved acceptance thresholds. These items must be resolved before final compliance claims are made. [1], [9]
+
+## Analysis Summary
+
+The calculated results demonstrate the expected inverse-time relationship between current multiple and relay operating time in both settings groups. Group 2 has a lower phase time dial and therefore shorter predicted phase operating times at the same pickup multiple. Both groups use the same U2 ground curve and time dial, so their calculated residual-ground operating times are equal at the same multiple, although the absolute injected currents differ. The revised four-point matrix keeps the highest proposed sinusoidal phase current at 10.50 A RMS (14.85 A peak), below the 18 A peak ceiling, but it does not establish that the hardware can sustain that current for the required duration. Final validation depends on current-source calibration, thermal qualification, correct SEL-351S logic, and comparison with the OMICRON reference results. [1], [4], [9]
+
+
