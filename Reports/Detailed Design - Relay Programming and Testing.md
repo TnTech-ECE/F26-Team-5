@@ -1,3 +1,9 @@
+# <div align="center"> SEL 351S Protective Relay Training Midterm Design Document
+#### <div align="center"> John Pacek, Alexander Bussell, Hadyn Simmons, Travis Mehaffy, Maddux Stone
+<div align="center"> Department of Electrical and Computer Engineering <br>
+Tennessee Technological University
+<div align="left">
+
 <h1 style="font-size:40px;">Relay Programming and Testing Subsystem Detailed Design</h1>
 
 # Function of the Subsystem
