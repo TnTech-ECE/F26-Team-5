@@ -1,4 +1,4 @@
-<h1 style="font-size:40px;">Relay Programming and Testing Subsystem Detailed Design</h1>
+# <div align="center"> Relay Programming and Testing Subsystem Detailed Design</h1>
 #### <div align="center"> Maddux Stone
 <div align="center"> Department of Electrical and Computer Engineering <br>
 Tennessee Technological University
