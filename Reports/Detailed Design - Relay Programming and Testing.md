@@ -180,8 +180,8 @@ Both groups are configured for three automatic reclosing attempts. Table 2 summa
 <!-- FIGURE 1 — INSERT IMAGE HERE                     -->
 <!-- Automatic Reclosing Sequence                     -->
 <!-- ================================================ -->
-
-**[INSERT FIGURE 1 HERE — Automatic Reclosing Sequence]**
+Figure 1. Automatic reclosing sequence for the SEL-351S protective relay, showing the programmed 2-second, 5-second, and 10-second reclosing intervals and final lockout following a persistent fault.
+<img src= "/Documentation/Inserts/DD5 - Figure 1.png" width="3200" height="900">
 
 **Table 2. Automatic reclosing settings (both groups)**
 
