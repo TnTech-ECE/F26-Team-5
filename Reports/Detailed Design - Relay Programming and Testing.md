@@ -633,4 +633,32 @@ Other open verification items include the actual loaded 50P1 setting, whether th
 
 The calculated results demonstrate the expected inverse-time relationship between current multiple and relay operating time in both settings groups. Group 2 has a lower phase time dial and therefore shorter predicted phase operating times at the same pickup multiple. Both groups use the same U2 ground curve and time dial, so their calculated residual-ground operating times are equal at the same multiple, although the absolute injected currents differ. The revised four-point matrix keeps the highest proposed sinusoidal phase current at 10.50 A RMS (14.85 A peak), below the 18 A peak ceiling, but it does not establish that the hardware can sustain that current for the required duration. Final validation depends on current-source calibration, thermal qualification, correct SEL-351S logic, and comparison with the OMICRON reference results. [1], [4], [9]
 
+# References
+
+[1] Schweitzer Engineering Laboratories, Inc., *SEL-351S Relay Instruction Manual*, Date Code 20190809, 2019.
+
+[2] Schweitzer Engineering Laboratories, Inc., *SEL-351S Protection System, Data Sheet*. Pullman, WA, USA. [Online]. Available: [https://selinc.com/api/download/5514/?lang=en](https://selinc.com/api/download/5514/?lang=en)
+
+[3] D. Costello, K. Behrendt, and A. Amberg, "Enabling Instantaneous Tripping During a Hot Line Tag Condition With the SEL-351S, SEL-351R, and SEL-651R Relays," Schweitzer Engineering Laboratories, Application Guide AG2009-12, rev. Jan. 15, 2014. [Online]. Available: [https://selinc.com/products/351s/docs/](https://selinc.com/products/351s/docs/)
+
+[4] Institute of Electrical and Electronics Engineers, *IEEE Standard for Inverse-Time Characteristics Equations for Overcurrent Relays*, IEEE Std C37.112-2018, 2019. [Online]. Available: [https://standards.ieee.org/ieee/C37.112/7036/](https://standards.ieee.org/ieee/C37.112/7036/)
+
+[5] International Electrotechnical Commission, *Measuring Relays and Protection Equipment—Part 151: Functional Requirements for Over/Under Current Protection*, IEC 60255-151:2009, 2009. [Online]. Available: [https://webstore.iec.ch/en/publication/1166](https://webstore.iec.ch/en/publication/1166)
+
+[6] Schweitzer Engineering Laboratories, Inc., "SEL-351S Protection System—Documentation." [Online]. Available: [https://selinc.com/products/351s/docs/](https://selinc.com/products/351s/docs/)
+
+[7] Schweitzer Engineering Laboratories, Inc., *acSELerator QuickSet SEL-5030 Software*, relay configuration and settings software. [Online]. Available: [https://selinc.com/products/5030/](https://selinc.com/products/5030/)
+
+[8] D. E. Wray, "Capstone SEL Relay Project Current Specs," email correspondence to Tennessee Technological University Capstone Team 5, Nov. 2, 2026.
+
+[9] J. Pacek, A. Bussell, H. Simmons, T. Mehaffy, and M. Stone, *SEL-351S Protective Relay Training Midterm Design Document*, Department of Electrical and Computer Engineering, Tennessee Technological University, 2026, unpublished project report.
+
+[10] International Electrotechnical Commission, *Safety Requirements for Electrical Equipment for Measurement, Control, and Laboratory Use—Part 1: General Requirements*, IEC 61010-1:2010+AMD1:2016, 2016. [Online]. Available: [https://webstore.iec.ch/en/publication/59769](https://webstore.iec.ch/en/publication/59769)
+
+---
+
+## AI Use Statement
+
+AI was used for flow, formatting, research, and verification in the creation of this document.
+
 
