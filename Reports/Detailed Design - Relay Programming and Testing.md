@@ -383,8 +383,10 @@ Integrated tests will verify applied current magnitude, 60 Hz waveform behavior,
 <!-- FIGURE 2 — INSERT IMAGE HERE                     -->
 <!-- Relay Programming and Testing Flowchart          -->
 <!-- ================================================ -->
+<img src= "/Documentation/Inserts/Operational Flowchart.png" width="3200" height="900">
 
-**[INSERT FIGURE 2 HERE — Flowchart]**
+**Figure 2.** Operational flowchart of the Relay Programming and Testing subsystem, illustrating test selection, relay configuration, current injection, safety monitoring, trip detection, and test result evaluation.
+
 
 # BOM
 
