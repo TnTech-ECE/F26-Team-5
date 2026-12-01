@@ -472,8 +472,9 @@ $$
 <!-- Calculated Residual-Ground Time-Overcurrent Curves           -->
 <!-- for Groups 1 and 2                                           -->
 <!-- ============================================================ -->
+<img src= "/Documentation/Inserts/DD5 - Figure 3.png" width="3200" height="900">
 
-**[INSERT FIGURE 3 HERE — Calculated Residual-Ground Time-Overcurrent Curves for Groups 1 and 2]**
+**Figure 3.** Calculated U3 phase time-overcurrent characteristics for SEL-351S Settings Groups 1 and 2 at 1.5, 2.0, 2.5, and 3.0 times the programmed pickup current.
 
 <!-- ============================================================ -->
 <!-- FIGURE 4 — INSERT IMAGE HERE                                 -->
@@ -481,7 +482,9 @@ $$
 <!-- for Groups 1 and 2                                           -->
 <!-- ============================================================ -->
 
-**[INSERT FIGURE 4 HERE — Calculated Phase Time-Overcurrent Curves for Groups 1 and 2]**
+<img src= "/Documentation/Inserts/DD5 - Figure 4.png" width="3200" height="900">
+
+**Figure 4.** Calculated U2 residual-ground time-overcurrent characteristics for SEL-351S Settings Groups 1 and 2 at 1.5, 2.0, 2.5, and 3.0 times the programmed pickup current.
 
 For a Group 1 phase-overcurrent test at twice pickup, M = 2, TD = 1.50, and the U3 calculation is: [1], [4]
 
