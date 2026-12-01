@@ -257,3 +257,129 @@ $$
 The comparison will also consider current magnitude, pickup behavior, trip/close sequences, and final relay state. Acceptance criteria will account for relay tolerances, measurement uncertainty, and the verified capabilities of the custom current source. Tests outside those limits will be documented as unsupported rather than passed. [5]
 
 A verification spreadsheet will record the settings group, test function, relevant relay settings, commanded current and phase angle, theoretical response, OMICRON measurement, custom test set measurement, deviation, and pass/fail assessment. Each measurement will be identified by source to maintain traceability. This procedure provides a consistent basis for validating the selected SEL-351S protection functions and evaluating the custom test set as an educational relay-testing platform. [9]
+
+# Interface with Other Subsystems
+
+The Relay Programming and Testing subsystem interfaces with the four other subsystems. Its responsibility is to establish relay settings, define current-injection test conditions, calculate expected operating times, and evaluate measured protection responses. The other subsystems supply the power, waveform generation, signal conditioning, interconnections, and amplification needed to carry out those tests. [9]
+
+Table 4 identifies the four project interfaces and their respective responsibilities. The SEL-351S protective relay and OMICRON CMC 256-3 are equipment used for testing and validation, rather than separate project subsystems. [9]
+
+**Table 4. Interfaces with Other Project Subsystems**
+
+| Project subsystem | Responsibility | Interface with relay testing |
+|---|---|---|
+| Safety, Enclosure, Main Power, and AC-to-DC Conversion | Power supplies, protection, grounding, enclosure, and cooling | Defines safe operating limits and supports test-set operation |
+| Signal Filtering and Component Wiring | Analog signal filtering and hardware interconnections | Preserves waveform quality and routes test signals |
+| STM Microcontroller Control and DAC | Waveform generation, test selection, and breaker-status simulation | Implements specified currents, timing, and 52A feedback |
+| Voltage/Current Amplification | Amplification of conditioned waveforms | Produces secondary currents applied to the relay |
+
+## Interface with the Safety, Enclosure, Main Power, and AC-to-DC Conversion Subsystem
+
+This subsystem provides the electrical infrastructure and physical protection required for safe operation. It distributes power to the controller, DAC, filtering, and amplification circuits and provides the enclosure, protective grounding, insulation, and cooling arrangements. The Relay Programming and Testing subsystem relies on these provisions when performing sustained and short-duration current-injection tests. [9], [10]
+
+The custom test set targets 3.33 A RMS sustained per phase and 18 A peak for short-duration operation. These are design targets, not independently verified capabilities. Test procedures must be limited to current magnitudes and durations that the completed power and amplification hardware can safely support. Extended injection intervals can impose significant thermal loading; consequently, test duration, cooling, and safe shutdown requirements must be coordinated with this subsystem. [9]
+
+Before testing, the operator must verify the condition of the enclosure, protective connections, power supplies, and output wiring. Any abnormal operating condition or test request beyond verified electrical and thermal limits must cause the test to be stopped or withheld. Final fuse ratings, grounding details, and protection implementation remain subject to hardware verification. [10]
+
+**Table 5. Safety and Power Interface Requirements**
+
+| Requirement | Effect on relay testing |
+|---|---|
+| Electrical power and distribution | Enables the controller and current-injection hardware to operate |
+| Grounding, insulation, and enclosure | Protects operators and limits exposure to energized components |
+| Cooling and thermal limits | Constrains allowable current and injection duration |
+| Output and supply protection | Supports safe termination of abnormal test conditions |
+
+## Interface with the Signal Filtering and Component Wiring Subsystem
+
+This subsystem conditions the DAC-generated analog waveforms before amplification and coordinates the wiring between the hardware stages. The Relay Programming and Testing subsystem specifies the desired current magnitude, frequency, and phase relationship; the filtering and wiring subsystem must preserve these characteristics sufficiently for accurate relay testing. [9]
+
+The intended test frequency is 60 Hz. Balanced three-phase tests require nominal phase separation of 120 electrical degrees, while residual-ground tests require selected unbalanced phase currents. For the latter, the relay responds to the phasor sum of the three phase currents: [9]
+
+$$
+I_G = I_A + I_B + I_C
+$$
+
+Here, IA, IB, and IC are phase-current phasors, and IG is residual current. Unwanted harmonics, amplitude attenuation, or unequal phase shifts introduced by filtering or wiring could change the current measured by the SEL-351S and affect the recorded operating time. [1]
+
+The wiring interface also includes routing the amplified outputs to the correct relay current terminals and coordinating connections needed for trip, close, and breaker-status observations. Final connector types, pin assignments, wire sizes, and isolation arrangements must match the completed hardware drawings. [10]
+
+**Table 6. Filtering and Wiring Interface Requirements**
+
+| Requirement | Effect on relay testing |
+|---|---|
+| Waveform filtering | Reduces unwanted frequency components |
+| Amplitude and phase preservation | Maintains intended balanced and unbalanced test conditions |
+| Signal routing | Connects DAC, filter, amplifier, and relay stages |
+| Rated and documented connections | Reduces setup errors and supports safe operation |
+
+## Interface with the STM Microcontroller Control and DAC Subsystem
+
+This subsystem generates synchronized digital waveform data, converts it to analog signals through the DAC, and coordinates the selected test sequence. The Relay Programming and Testing subsystem determines the required relay settings group, protection function, current magnitude, phase relationships, frequency, and injection duration. The microcontroller subsystem must implement those requirements through the available test-selection and waveform-generation controls. [9]
+
+For inverse-time overcurrent testing, the required secondary-current magnitude is determined by:
+
+$$
+I_{\text{test}} = M \times I_{\text{pickup}}
+$$
+
+where Itest is the injected RMS current, M is the selected multiple of pickup, and Ipickup is the programmed pickup current. For example, a Group 1 phase overcurrent test at twice the 3.33 A pickup requires 6.66 A RMS. This value is a requested test condition; whether the custom hardware can reproduce it must be verified independently. [9]
+
+The microcontroller subsystem also includes the project’s breaker-status interface. The SEL-351S configuration uses the SELogic assignment: [7], [9]
+
+```text
+52A = IN101
+```
+
+The controller-based interface must supply a compatible breaker-open or breaker-closed status to relay input IN101 and coordinate that state with observed relay trip and close commands. During persistent-fault reclosing tests, current injection must stop after a simulated breaker opening and resume when an authorized closing event occurs. Both settings groups specify reclose intervals of 120, 300, and 600 cycles, equivalent to 2, 5, and 10 seconds at 60 Hz. [1], [9]
+
+Hot Line Tag testing also requires coordination of current injection, breaker-status feedback, and the relay’s closing restrictions. The voltage and isolation used for IN101 must match the installed relay input rating; the exact signal-conditioning implementation and controller interface will be finalized during integration. [3], [9]
+
+**Table 7. Controller and DAC Interface Requirements**
+
+| Requirement | Effect on relay testing |
+|---|---|
+| Test selection and settings group | Identifies the protection function and programmed configuration |
+| Current magnitude, phase, and 60 Hz frequency | Defines the required injection waveform |
+| Injection start, stop, and duration | Supports pickup, timing, and reclosing tests |
+| Trip/close monitoring and 52A feedback | Coordinates simulated breaker operation |
+| Controller-to-relay electrical isolation | Protects low-voltage control electronics |
+
+## Interface with the Voltage/Current Amplification Subsystem
+
+The Voltage/Current Amplification subsystem raises the filtered analog signals to the current levels required at the SEL-351S secondary-current inputs. The Relay Programming and Testing subsystem specifies the target injection currents; the amplifier subsystem is responsible for producing those currents with acceptable magnitude, waveform quality, and phase consistency. [9]
+
+The programmed current-transformer ratio is 1200:5, or 240:1. The equivalent simulated primary current is: [9]
+
+$$
+I_{\text{primary,RMS}} = 240 \times I_{\text{secondary,RMS}}
+$$
+
+Thus, an injected secondary current of 3.33 A RMS represents 799.2 A RMS on the simulated primary side. The custom test set physically applies only the secondary current to the relay. [9]
+
+For accurate inverse-time testing, the output must remain sufficiently stable throughout the injection interval. Distortion, clipping, current limiting, thermal effects, or unequal channel gain could alter the relay response. Actual current magnitude should be measured where instrumentation permits and documented alongside the commanded value. The amplifier’s verified sustained-current and short-duration capabilities determine which planned test points are supported. [5], [9]
+
+**Table 8. Amplification Interface Requirements**
+
+| Requirement | Effect on relay testing |
+|---|---|
+| Three-phase secondary-current output | Applies phase and residual-ground test conditions |
+| Current magnitude and stability | Supports repeatable pickup and operating-time measurements |
+| Waveform and phase fidelity | Maintains intended relay input conditions |
+| Thermal and electrical operating limits | Determines permissible current levels and durations |
+| Measured output verification | Separates requested current from actual applied current |
+
+## Subsystem Integration and Verification
+
+The Relay Programming and Testing subsystem evaluates the combined performance of the four interfacing subsystems. The safety and power subsystem establishes the operating environment; the STM controller and DAC generate the waveform references and breaker-status control; the filtering and wiring subsystem conditions and routes the signals; and the amplification subsystem produces the relay injection currents. [9]
+
+Integrated tests will verify applied current magnitude, 60 Hz waveform behavior, phase relationships, protection-element operation, trip timing, breaker-status feedback, automatic reclosing, and Hot Line Tag behavior. The resulting SEL-351S responses will be compared with calculated expectations and, where applicable, reference measurements from the OMICRON CMC 256-3. Differences will be investigated in relation to relay settings, control timing, filtering, amplification, wiring, and breaker-status simulation. [9]
+
+# Flowchart
+
+<!-- ================================================ -->
+<!-- FIGURE 2 — INSERT IMAGE HERE                     -->
+<!-- Relay Programming and Testing Flowchart          -->
+<!-- ================================================ -->
+
+**[INSERT FIGURE 2 HERE — Flowchart]**
