@@ -356,7 +356,7 @@ s=\sqrt{\frac{\sum(x_i-\bar{x})^2}{n-1}}
 $$
 
 $$
-CI_{95\%}=\bar{x}\pm t_{0.975,n-1}\frac{s}{\sqrt{n}}
+CI_{95}=\bar{x}\pm t_{0.975,n-1}\frac{s}{\sqrt{n}}
 $$
 
 Sample sizes are estimated using the normal approximation for a specified confidence interval and margin of error [19]:
