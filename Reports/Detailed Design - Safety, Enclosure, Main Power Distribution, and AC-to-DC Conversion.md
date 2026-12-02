@@ -1,4 +1,8 @@
-# John Pacek - Safety, Enclosure, Main Power Distribution, and AC-to-DC Conversion
+# <div align="center"> Safety, Enclosure, Main Power Distribution, and AC-to-DC Conversion</h1>
+<div align="center"> John Pacek
+<div align="center">Department of Electrical and Computer Engineering <br>
+Tennessee Technological University
+<div align="left">
 
 ## 1. Function of Subsystem
 
