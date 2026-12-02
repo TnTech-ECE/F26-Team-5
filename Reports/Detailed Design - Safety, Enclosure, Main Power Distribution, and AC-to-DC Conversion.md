@@ -38,7 +38,7 @@ The subsystem shall satisfy the following specifications and constraints:
 | Master shutdown switch | NKK S31T, 3PST [5] |
 | Sustained phase output | 3.33 A RMS [1] |
 | Maximum phase output | 18 A peak [1] |
-| Maximum-current injection duration | Approximately 25 ms |
+| Maximum peak current injection duration | Approximately 25 ms |
 | Intended service life | 20 years |
 | Project budget | $1,000 [1] |
 
