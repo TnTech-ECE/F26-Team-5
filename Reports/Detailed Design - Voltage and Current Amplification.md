@@ -32,9 +32,10 @@ Using a 0.1 Ω resistor will also keep the power dispersed in the resistor low a
 
 ## Buildable Schematic
 
-Below is the LTspice circuit of one amplifier.
 
-*[Insert LTspice circuit image here]*
+<img src= "/Documentation/Inserts/DD1 - Figure 1.png" width="3200" height="900">
+
+**Figure 1.** LTspice circuit of one amplifier.
 
 ## Bill of Materials (BOM)
 
