@@ -136,15 +136,15 @@ The custom PETG enclosure measures approximately 19 × 10 × 8 inches and incorp
 
 The enclosure is designed to provide organized component placement, directed airflow, short wiring distances, and accessibility for maintenance.
 
-![Enclosure assembly.](../Documentation/Inserts/Power_Distribution/figure-1-enclosure-assembly.jpg)
+![Enclosure assembly.](../Documentation/Inserts/figure-1-enclosure-assembly.jpg)
 
 *Figure 1: Enclosure assembly.*
 
-![Enclosure box.](../Documentation/Inserts/Power_Distribution/figure-2-enclosure-box.jpg)
+![Enclosure box.](../Documentation/Inserts/figure-2-enclosure-box.jpg)
 
 *Figure 2: Enclosure box.*
 
-![Enclosure lid.](../Documentation/Inserts/Power_Distribution/figure-3-enclosure-lid.jpg)
+![Enclosure lid.](../Documentation/Inserts/figure-3-enclosure-lid.jpg)
 
 *Figure 3: Enclosure lid.*
 
@@ -152,7 +152,7 @@ The enclosure is designed to provide organized component placement, directed air
 
 The subsystem electrical schematic illustrates the AC input connections, master shutdown switch, bipolar power supply configuration, DC distribution blocks, auxiliary 5 VDC supply, protective-earth connections, and amplifier interfaces.
 
-![Electrical schematic for power distribution subsystem.](../Documentation/Inserts/Power_Distribution/figure-4-electrical-schematic.jpg)
+![Electrical schematic for power distribution subsystem.](../Documentation/Inserts/figure-4-electrical-schematic.jpg)
 
 *Figure 4: Electrical schematic for power distribution subsystem.*
 
@@ -222,7 +222,7 @@ $$
 i_{total}=|i_A|+|i_B|+|i_C|
 $$
 
-![Theoretical three-phase current waveforms and combined absolute current.](../Documentation/Inserts/Power_Distribution/figure-5-current-waveforms.png)
+![Theoretical three-phase current waveforms and combined absolute current.](../Documentation/Inserts/figure-5-current-waveforms.png)
 
 *Figure 5: Theoretical three-phase current waveforms and combined absolute current.*
 
