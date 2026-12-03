@@ -138,7 +138,14 @@ The STM32 and DAC subsystem interfaces with the signal-filtering, current-amplif
 
 *Table 1: Subsystem Interfaces, Communication Methods, and Transferred Data*
 
-
+| Interface | Communication or Signal | Data Transferred |
+| --- | --- | --- |
+| HMI → STM32 | UART | Start/Stop commands; current amplitude, phase angle, test duration, and test type |
+| STM32 → HMI | UART | Test status, fault/completion information, and mirrored breaker OPEN/CLOSED state |
+| STM32 → DAC80504 | SPI | Digital waveform samples, DAC channel selection, and control commands |
+| DAC80504 → Signal Filtering | Analog voltage | Three 60 Hz voltage reference waveforms (phases A, B, and C) |
+| SEL-351S → STM32 | Isolated dry-contact signals to GPIO | TRIP and CLOSE indications |
+| Power Supply → Components | Regulated DC power | Required operating supply voltages |
 
 ## 3D Model of Custom Mechanical Components
 
@@ -173,7 +180,11 @@ The STM32 and DAC subsystem interfaces with the signal-filtering, current-amplif
 
 *Table 2: Bill of Materials for the STM32 Microcontroller, DAC80504, and HMI Subsystem*
 
-
+| Item | Quantity | Part Number | Description | Store Link | Unit Price (USD) |
+| --- | ---: | --- | --- | --- | ---: |
+| STM32 | 1 | NUCLEO-G474RE | STM32 development board for three-phase waveform generation and SPI/UART control. | DigiKey | $19.50 |
+| DAC | 1 | DAC80504RTET | 16-bit, four-channel DAC; three analog reference outputs. Surface-mount IC. | DigiKey | $14.44 |
+| HMI | 1 | GEN4-ESP32-35CT | 3.5-inch capacitive touchscreen for test settings, Start/Stop, and status. | DigiKey | $98.31 |
 
 ## Analysis
 
