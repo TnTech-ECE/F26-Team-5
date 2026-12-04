@@ -179,7 +179,7 @@ The STM32 and DAC subsystem interfaces with the signal-filtering, current-amplif
 *Figure 5: STM32 and DAC Subsystem Block Diagram Showing Power Distribution, Communication Interfaces, and Three-Phase Analog Outputs*
 
 
-<img src= "/Documentation/Inserts/DD2 - Figure 6.png" width="3200" height="900">
+<img src= "/Documentation/Inserts/DD2 - Figure 6.png" width="3200" height="1500">
 
 *Figure 6: STM32 Microcontroller Decision-Making Flowchart for Waveform Generation, Relay TRIP/CLOSE Monitoring, and Safe Shutdown*
 
