@@ -196,7 +196,7 @@ The buildable schematic for the circuit breaker wiring and the amplifier wiring 
 <tr class="even">
 <td>C1-C6, 22 nF radial film, filter capacitors</td>
 <td>WIMA</td>
-<td><h1 id="mks2c022201a00jc00">MKS2C022201A00JC00</h1></td>
+<td>MKS2C022201A00JC00</td>
 <td>DigiKey</td>
 <td>6</td>
 <td>$0.75</td>
