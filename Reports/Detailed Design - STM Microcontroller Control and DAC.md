@@ -150,29 +150,36 @@ The STM32 and DAC subsystem interfaces with the signal-filtering, current-amplif
 ## 3D Model of Custom Mechanical Components
 
 
+<img src= "/Documentation/Inserts/DD2 - Figure 1.png" width="3200" height="900">
+
 *Figure 1: STM32 NUCLEO-G474RE Development Board*
 
 
+<img src= "/Documentation/Inserts/DD2 - Figure 2.png" width="3200" height="900">
 
 *Figure 2: DAC80504 Digital-to-Analog Converter*
 
 
+<img src= "/Documentation/Inserts/DD3 - Figure 3.png" width="3200" height="900">
 
 *Figure 3: 4D Systems GEN4-ESP32-35CT Touchscreen HMI*
 
 ## Buildable Schematic
 
 
+<img src= "/Documentation/Inserts/DD2 - Figure 4.png" width="3200" height="900">
 
 *Figure 4: Electrical Schematic of the STM32 Microcontroller, DAC80504, HMI, and SEL-351S Interfaces*
 
 ## Flowcharts
 
 
+<img src= "/Documentation/Inserts/DD2 - Figure 5.png" width="3200" height="900">
 
 *Figure 5: STM32 and DAC Subsystem Block Diagram Showing Power Distribution, Communication Interfaces, and Three-Phase Analog Outputs*
 
 
+<img src= "/Documentation/Inserts/DD2 - Figure 6.png" width="3200" height="900">
 
 *Figure 6: STM32 Microcontroller Decision-Making Flowchart for Waveform Generation, Relay TRIP/CLOSE Monitoring, and Safe Shutdown*
 
