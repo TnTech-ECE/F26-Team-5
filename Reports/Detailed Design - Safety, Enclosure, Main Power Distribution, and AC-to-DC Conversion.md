@@ -493,4 +493,6 @@ Components without available failure-rate information are excluded from the nume
 
 [19] National Institute of Standards and Technology and SEMATECH, NIST/SEMATECH e-Handbook of Statistical Methods, NIST Handbook 151, 2002, updated Apr. 2012, doi: 10.18434/M32189. Accessed: Nov. 27, 2026. [Online]. Available: https://www.itl.nist.gov/div898/handbook/
 
-**AI Use Statement:** AI was used for flow, formatting, research, and verification in the creation of this document.
+## AI Use Statement
+
+AI was used for flow, formatting, research, and verification in the creation of this document.
