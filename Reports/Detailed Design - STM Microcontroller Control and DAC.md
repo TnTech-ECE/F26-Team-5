@@ -187,10 +187,10 @@ The STM32 and DAC subsystem interfaces with the signal-filtering, current-amplif
 
 *Table 2: Bill of Materials for the STM32 Microcontroller, DAC80504, and HMI Subsystem*
 
-| Item | Quantity | Part Number | Description | Store Link | Unit Price (USD) |
+| Item | Quantity | Part Number | Description | Store | Unit Price (USD) |
 | --- | ---: | --- | --- | --- | ---: |
-| STM32 | 1 | NUCLEO-G474RE | STM32 development board for three-phase waveform generation and SPI/UART control. | DigiKey | $19.50 |
-| DAC | 1 | DAC80504RTET | 16-bit, four-channel DAC; three analog reference outputs. Surface-mount IC. | DigiKey | $14.44 |
+| STM32 | 1 | NUCLEO-G474RE | STM32 development board for three-phase waveform generation and SPI/UART control. | DigiKey | $20.13 |
+| DAC | 1 | DAC80504RTET | 16-bit, four-channel DAC; three analog reference outputs. Surface-mount IC. | DigiKey | $30.85 |
 | HMI | 1 | GEN4-ESP32-35CT | 3.5-inch capacitive touchscreen for test settings, Start/Stop, and status. | DigiKey | $98.31 |
 
 ## Analysis
